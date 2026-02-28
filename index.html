@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>chroma · harmony wheel</title>
-    <!-- Font & Icons -->
+    <title>chroma · theory + live preview</title>
+    <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
@@ -15,56 +15,54 @@
         }
 
         body {
-            background: #1a1a24;
+            background: #121218;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 16px;
         }
 
         .app-container {
-            max-width: 1400px;
+            max-width: 1600px;
             width: 100%;
-            background: rgba(20, 20, 28, 0.9);
-            backdrop-filter: blur(12px);
-            border-radius: 3rem 3rem 2.5rem 2.5rem;
-            box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03) inset;
-            padding: 30px 35px;
-            color: #eee;
+            background: rgba(18, 18, 26, 0.85);
+            backdrop-filter: blur(14px);
+            border-radius: 2.8rem;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(180, 160, 255, 0.15) inset;
+            padding: 28px 30px;
+            color: #f0ecf5;
+            transition: all 0.2s ease;
         }
 
         .header {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
         }
 
         .header h1 {
-            font-weight: 400;
+            font-weight: 380;
             font-size: 2.2rem;
             letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #fff 0%, #c0b9e0 80%);
+            background: linear-gradient(145deg, #ffffff 0%, #cfc5ff 90%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-        }
-
-        .header i {
-            font-size: 2rem;
-            color: #b1a7d5;
         }
 
         .control-panel {
             display: flex;
             flex-wrap: wrap;
-            gap: 35px;
-            align-items: flex-end;
-            margin-bottom: 40px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 40px;
-            padding: 20px 30px;
-            border: 1px solid rgba(255,255,255,0.05);
+            gap: 30px;
+            align-items: center;
+            background: rgba(10, 8, 18, 0.6);
+            border-radius: 60px;
+            padding: 15px 30px;
+            margin-bottom: 30px;
+            border: 1px solid #35304a;
+            justify-content: space-between;
         }
 
         .selector {
@@ -74,60 +72,41 @@
         }
 
         .selector label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
+            font-size: 0.75rem;
             letter-spacing: 2px;
-            font-weight: 400;
-            color: #928dab;
-            margin-bottom: 6px;
+            color: #9d92c0;
+            margin-bottom: 5px;
         }
 
         .selector select {
-            background: rgba(10, 10, 15, 0.7);
-            border: 1px solid #3f3b55;
+            background: #1a1728;
+            border: 1px solid #544d73;
             border-radius: 40px;
-            padding: 12px 22px;
+            padding: 12px 26px;
             font-size: 1rem;
             color: white;
-            font-weight: 400;
             cursor: pointer;
             outline: none;
-            transition: 0.15s;
             appearance: none;
-            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b1a7d5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b6a7f0' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");
             background-repeat: no-repeat;
-            background-position: right 18px center;
-        }
-
-        .selector select:hover {
-            border-color: #7f6bb0;
+            background-position: right 20px center;
         }
 
         .primary-picker {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 20px;
             flex-wrap: wrap;
-        }
-
-        .primary-label {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .primary-label span {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            color: #928dab;
         }
 
         .color-input-group {
             display: flex;
             align-items: center;
-            background: #1c1b24;
+            background: #1d1b2a;
             border-radius: 60px;
-            border: 1px solid #3f3b55;
-            padding: 5px 5px 5px 18px;
+            border: 1px solid #4f4672;
+            padding: 4px 4px 4px 18px;
         }
 
         .color-input-group input[type="color"] {
@@ -137,338 +116,352 @@
             background: transparent;
             cursor: pointer;
             border-radius: 50%;
-            padding: 0;
-            border: 2px solid #48435c;
+            border: 2px solid #5f5490;
         }
-        .color-input-group input[type="color"]::-webkit-color-swatch-wrapper {
-            padding: 0;
-        }
-        .color-input-group input[type="color"]::-webkit-color-swatch {
-            border: none;
-            border-radius: 50%;
-        }
+        .color-input-group input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-input-group input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 
         .color-input-group input[type="text"] {
             background: transparent;
             border: none;
-            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-family: 'SF Mono', monospace;
             font-size: 0.95rem;
             color: #ddd;
             width: 110px;
             padding: 0 12px;
-            letter-spacing: 0.5px;
         }
 
-        .wheel-area {
+        /* main flexible grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 24px;
+            align-items: start;
+            margin-bottom: 30px;
+        }
+
+        /* left column: theory + previews */
+        .theory-panel {
+            background: rgba(20, 17, 28, 0.6);
+            backdrop-filter: blur(6px);
+            border-radius: 2.2rem;
+            padding: 22px 18px;
+            border: 1px solid #3c3553;
+            height: fit-content;
+        }
+
+        .theory-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #baabec;
+            margin-bottom: 14px;
             display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theory-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #cfc6ea;
+            background: #0f0d18;
+            padding: 18px 18px;
+            border-radius: 28px;
+            border: 1px solid #524974;
+            margin-bottom: 24px;
+        }
+
+        .preview-samples {
+            background: #0f0d1a;
+            border-radius: 32px;
+            padding: 22px 18px;
+            border: 1px solid #5a4f80;
+        }
+
+        .preview-samples h4 {
+            font-weight: 350;
+            color: #cdbef5;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .mini-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .sample-card {
+            background: #1f1c2b;
+            border-radius: 24px;
+            padding: 14px;
+            border: 1px solid #655991;
+        }
+
+        .sample-bar {
+            height: 50px;
+            border-radius: 22px;
+            margin-bottom: 12px;
+            border: 2px solid #322e44;
+            background: linear-gradient(90deg, var(--c1) 0%, var(--c2) 70%);
+            box-shadow: inset 0 2px 5px #00000055;
+        }
+
+        .sample-tags {
+            display: flex;
+            gap: 6px;
             flex-wrap: wrap;
-            gap: 40px;
-            justify-content: center;
+        }
+        .sample-tag {
+            background: #2b243b;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            color: #c5b6f0;
+        }
+
+        /* center: wheel */
+        .wheel-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
         }
 
         .canvas-container {
             position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            width: 100%;
+            aspect-ratio: 1/1;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         canvas#colorWheel {
+            width: 100%;
+            height: 100%;
             display: block;
-            width: 380px;
-            height: 380px;
             border-radius: 50%;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 0 2px #3d3555 inset, 0 0 0 4px rgba(255,255,255,0.02);
-            background: #2a2734; /* fallback */
+            box-shadow: 0 15px 35px #00000080, 0 0 0 2px #5d4e8b inset;
             cursor: crosshair;
-            transition: box-shadow 0.2s;
-        }
-
-        canvas#colorWheel:hover {
-            box-shadow: 0 18px 40px #00000080, 0 0 0 2px #9d8cd5 inset;
+            background: #232030;
         }
 
         .lines-legend {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: rgba(16, 14, 24, 0.7);
-            backdrop-filter: blur(5px);
-            border-radius: 50px;
-            padding: 6px 14px;
-            font-size: 0.7rem;
-            border: 1px solid #534b70;
-            color: #cdc3f0;
-            pointer-events: none;
+            background: #1a1728cc;
+            backdrop-filter: blur(6px);
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            border: 1px solid #6f5daa;
         }
 
-        .palette-section {
-            flex: 1;
-            min-width: 380px;
+        /* right column: palette + export */
+        .palette-column {
+            background: rgba(16, 13, 26, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 2.5rem;
+            padding: 22px 20px;
+            border: 1px solid #4b406b;
         }
 
         .palette-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 20px;
-        }
-
-        .palette-header h3 {
-            font-weight: 350;
-            font-size: 1.4rem;
-            color: #ded5ff;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
         }
 
         .export-buttons {
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
-
         .export-btn {
-            background: rgba(40, 35, 55, 0.8);
-            border: 1px solid #56506e;
-            color: #e0d9ff;
+            background: #262134;
+            border: 1px solid #6d5d98;
             border-radius: 40px;
-            padding: 8px 20px;
-            font-size: 0.8rem;
-            font-weight: 400;
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            color: #e0d3ff;
             cursor: pointer;
-            transition: 0.1s;
             display: flex;
             align-items: center;
             gap: 6px;
         }
-
         .export-btn:hover {
-            background: #554b78;
-            border-color: #a58fd8;
-            color: white;
+            background: #433b61;
         }
 
         .palette-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
             gap: 15px;
-            background: rgba(0,0,0,0.2);
-            border-radius: 38px;
-            padding: 25px 20px;
-            border: 1px solid #373349;
-            backdrop-filter: blur(2px);
             margin-bottom: 25px;
         }
 
         .color-card {
-            background: #23212b;
-            border-radius: 28px;
-            padding: 16px 12px 12px 12px;
-            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
-            border: 1px solid #494259;
-            transition: 0.1s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            background: #211e30;
+            border-radius: 24px;
+            padding: 15px 8px;
+            border: 1px solid #685b93;
+            text-align: center;
         }
 
         .color-swatch {
-            width: 70px;
-            height: 70px;
-            border-radius: 35px;
-            margin-bottom: 14px;
-            border: 3px solid #3a334b;
-            box-shadow: 0 0 0 1px #a28ecf33;
-            transition: 0.1s;
-        }
-
-        .color-meta {
-            text-align: center;
-            width: 100%;
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            margin: 0 auto 12px;
+            border: 3px solid #433d5a;
         }
 
         .color-hex {
-            font-family: 'SF Mono', 'Fira Code', monospace;
-            background: #13111b;
-            padding: 5px 8px;
-            border-radius: 30px;
-            font-size: 0.8rem;
-            letter-spacing: 0.5px;
-            color: #e0d3ff;
-            border: 1px solid #4b425c;
-            margin-bottom: 4px;
+            font-family: monospace;
+            background: #121023;
+            padding: 4px 6px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            border: 1px solid #625690;
+            margin-bottom: 5px;
         }
-
         .color-name {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            color: #9b90b5;
-            font-weight: 400;
+            font-size: 0.65rem;
+            color: #b7a6e6;
         }
 
-        .readout-row {
+        .rotation-readout {
             display: flex;
             justify-content: center;
-            gap: 25px;
-            font-size: 0.9rem;
-            background: #1d1b26;
-            padding: 12px 20px;
-            border-radius: 50px;
-            border: 1px solid #3a3547;
-        }
-
-        .readout-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .readout-dot {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            border: 2px solid rgba(255,255,255,0.2);
+            background: #131126;
+            padding: 12px;
+            border-radius: 40px;
+            border: 1px solid #5e5390;
         }
 
         footer {
-            margin-top: 30px;
-            font-size: 0.7rem;
-            color: #6a6382;
+            margin-top: 25px;
             text-align: center;
+            font-size: 0.7rem;
+            color: #6f6692;
+        }
+
+        /* responsive alignment */
+        @media (max-width: 1000px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .canvas-container { max-width: 380px; }
+            .control-panel { border-radius: 40px; }
         }
     </style>
 </head>
 <body>
 <div class="app-container">
     <div class="header">
-        <i class="fas fa-palette"></i>
-        <h1>prism / harmony</h1>
+        <i class="fas fa-bolt" style="color: #bbabff;"></i>
+        <h1>prism · theory & preview</h1>
     </div>
 
     <div class="control-panel">
         <div class="selector">
-            <label><i class="far fa-clone" style="margin-right: 6px;"></i>harmony rule</label>
+            <label><i class="fas fa-cog"></i> harmony rule</label>
             <select id="harmonySelect">
-                <option value="primary">primary (only base)</option>
-                <option value="secondary">secondary (two opposing)</option>
-                <option value="tertiary">tertiary (triad + intermediates)</option>
+                <option value="primary">primary</option>
+                <option value="secondary">secondary</option>
+                <option value="tertiary">tertiary</option>
                 <option value="monochromatic" selected>monochromatic</option>
                 <option value="analogous">analogous</option>
                 <option value="complementary">complementary</option>
                 <option value="splitComplementary">split complementary</option>
                 <option value="triad">triad</option>
-                <option value="tetrad">tetrad (rectangle)</option>
+                <option value="tetrad">tetrad</option>
             </select>
         </div>
 
         <div class="primary-picker">
-            <div class="primary-label">
-                <span><i class="fas fa-dot-circle"></i> base color</span>
-                <div class="color-input-group">
-                    <input type="color" id="baseColorPicker" value="#d45f8c">
-                    <input type="text" id="baseColorHex" value="#d45f8c" readonly>
+            <div class="color-input-group">
+                <input type="color" id="baseColorPicker" value="#d45f8c">
+                <input type="text" id="baseColorHex" value="#d45f8c" readonly>
+            </div>
+            <span style="color:#b7a8e6;"><i class="far fa-lightbulb"></i> shift+drag to rotate</span>
+        </div>
+    </div>
+
+    <!-- 3-COLUMN DASHBOARD (auto alignment with resize) -->
+    <div class="dashboard">
+        <!-- LEFT: theory + preview samples -->
+        <div class="theory-panel">
+            <div class="theory-title"><i class="fas fa-scroll"></i> color theory</div>
+            <div class="theory-text" id="theoryDescription">
+                <strong>Monochromatic</strong> · one hue with variations in lightness/saturation. Creates soothing, cohesive designs.
+            </div>
+
+            <div class="preview-samples">
+                <h4><i class="fas fa-ruler-combined"></i> application preview</h4>
+                <div class="mini-gallery" id="previewGallery">
+                    <!-- dynamically filled with js -->
                 </div>
             </div>
         </div>
 
-        <div style="margin-left: auto;">
-            <div class="lines-legend"><i class="fas fa-rotate-left" style="margin-right: 6px;"></i> rotate lines on wheel</div>
-        </div>
-    </div>
-
-    <!-- MAIN ROW: wheel & palette -->
-    <div class="wheel-area">
-        <div class="canvas-container">
-            <canvas id="colorWheel" width="500" height="500"></canvas>
+        <!-- CENTER: color wheel -->
+        <div class="wheel-column">
+            <div class="canvas-container">
+                <canvas id="colorWheel" width="500" height="500"></canvas>
+            </div>
+            <div class="lines-legend" id="rotationAngleDisplay"><i class="fas fa-sync-alt"></i> rotation 0°</div>
         </div>
 
-        <div class="palette-section">
+        <!-- RIGHT: palette & export -->
+        <div class="palette-column">
             <div class="palette-header">
-                <h3><i class="fas fa-swatchbook" style="margin-right: 10px;"></i>generated palette</h3>
+                <h3><i class="fas fa-palette"></i> palette</h3>
                 <div class="export-buttons">
                     <button class="export-btn" id="exportTxt"><i class="fas fa-file-alt"></i> .txt</button>
                     <button class="export-btn" id="exportPal"><i class="fas fa-file-code"></i> .pal</button>
                     <button class="export-btn" id="exportAse"><i class="fas fa-paint-brush"></i> .ase</button>
                 </div>
             </div>
-
-            <div id="paletteContainer" class="palette-grid">
-                <!-- dynamic color cards injected via js -->
-            </div>
-
-            <div class="readout-row" id="rotationReadout">
-                <span class="readout-item"><span class="readout-dot" style="background:#b87adf;"></span> angle: 0°</span>
-            </div>
+            <div id="paletteContainer" class="palette-grid"></div>
+            <div class="rotation-readout" id="readoutRotation">angle: 0°</div>
         </div>
     </div>
-    <footer>click wheel to set base · drag to rotate harmony lines</footer>
+    <footer>↻ drag rotates harmony lines · click wheel sets base color</footer>
 </div>
 
 <script>
     (function() {
-        // ------------------------------------------------------------
-        // constants & helpers
+        // ----- setup
         const canvas = document.getElementById('colorWheel');
         const ctx = canvas.getContext('2d');
         const width = 500, height = 500;
         const centerX = 250, centerY = 250;
         const radius = 220;
 
-        // DOM elements
+        // DOM
         const harmonySelect = document.getElementById('harmonySelect');
         const baseColorPicker = document.getElementById('baseColorPicker');
         const baseColorHex = document.getElementById('baseColorHex');
         const paletteContainer = document.getElementById('paletteContainer');
-        const rotationReadout = document.getElementById('rotationReadout');
+        const theoryDesc = document.getElementById('theoryDescription');
+        const previewGallery = document.getElementById('previewGallery');
+        const rotationAngleDisplay = document.getElementById('rotationAngleDisplay');
+        const readoutRotation = document.getElementById('readoutRotation');
 
         // state
-        let baseHue = 335; // starting ~ #d45f8c (hsl 335, 60%, 60%)
-        let rotationAngle = 0; // in degrees (offset for harmony lines)
+        let baseHue = 335;        // approx #d45f8c
+        let rotationAngle = 0;
         let isDragging = false;
         let lastMouseAngle = 0;
 
-        // ------------------------------------------------------------
-        // draw wheel (hue rainbow, full saturation & lightness)
-        function drawWheel() {
-            ctx.clearRect(0, 0, width, height);
-            const imageData = ctx.createImageData(width, height);
-            const data = imageData.data;
-
-            for (let y = 0; y < height; y++) {
-                for (let x = 0; x < width; x++) {
-                    const dx = x - centerX;
-                    const dy = y - centerY;
-                    const dist = Math.sqrt(dx*dx + dy*dy);
-                    if (dist <= radius) {
-                        let angle = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360; // 0° = right, positive clockwise
-                        let hue = angle; // map angle to hue (0–360)
-                        let sat = (dist / radius) * 100; // saturation from 0 at center to 100 at edge
-                        let lightness = 60; // fixed medium lightness for rich colors
-
-                        // RGB conversion from hsl (simplified)
-                        const rgb = hslToRgb(hue, sat / 100, lightness / 100);
-                        const index = (y * width + x) * 4;
-                        data[index] = rgb[0];
-                        data[index+1] = rgb[1];
-                        data[index+2] = rgb[2];
-                        data[index+3] = 255;
-                    } else {
-                        const index = (y * width + x) * 4;
-                        data[index] = 30;   // dark background outside wheel
-                        data[index+1] = 25;
-                        data[index+2] = 38;
-                        data[index+3] = 255;
-                    }
-                }
-            }
-            ctx.putImageData(imageData, 0, 0);
-            drawHarmonyLines();
-        }
-
-        // hsl to rgb (inputs: h 0-360, s 0-1, l 0-1)
+        // ----- helper: hsl to rgb
         function hslToRgb(h, s, l) {
             let r, g, b;
-            if (s === 0) {
-                r = g = b = l;
-            } else {
+            if (s === 0) r = g = b = l;
+            else {
                 const hue2rgb = (p, q, t) => {
                     if (t < 0) t += 1;
                     if (t > 1) t -= 1;
@@ -479,55 +472,49 @@
                 };
                 const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
                 const p = 2 * l - q;
-                const hNorm = h / 360;
-                r = hue2rgb(p, q, hNorm + 1/3);
-                g = hue2rgb(p, q, hNorm);
-                b = hue2rgb(p, q, hNorm - 1/3);
+                const hn = h / 360;
+                r = hue2rgb(p, q, hn + 1/3);
+                g = hue2rgb(p, q, hn);
+                b = hue2rgb(p, q, hn - 1/3);
             }
-            return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+            return [Math.round(r*255), Math.round(g*255), Math.round(b*255)];
         }
 
-        // convert rgb to hex
-        function rgbToHex(r, g, b) {
-            return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
-        }
+        function rgbToHex(r,g,b) { return '#' + [r,g,b].map(x=>x.toString(16).padStart(2,'0')).join(''); }
 
-        // get color from wheel at angle (degrees) and radius factor (0..1)
         function getColorAtAngle(angleDeg, radiusFactor = 0.9) {
             const hue = (angleDeg + 360) % 360;
-            const sat = radiusFactor * 100; // near edge
+            const sat = radiusFactor * 100;
             const rgb = hslToRgb(hue, sat/100, 0.6);
             return {
                 hex: rgbToHex(rgb[0], rgb[1], rgb[2]),
                 rgb: rgb,
                 h: hue,
-                name: tinyColorName(hue)  // approximate name
+                name: tinyColorName(hue)
             };
         }
 
-        // very basic color names by hue
-        function tinyColorName(hue) {
-            if (hue >= 350 || hue < 10) return 'red';
-            if (hue < 25) return 'orange';
-            if (hue < 45) return 'golden';
-            if (hue < 70) return 'yellow';
-            if (hue < 95) return 'lime';
-            if (hue < 150) return 'green';
-            if (hue < 195) return 'teal';
-            if (hue < 240) return 'cyan';
-            if (hue < 280) return 'blue';
-            if (hue < 330) return 'purple';
+        function tinyColorName(h) {
+            if (h >= 350 || h < 10) return 'red';
+            if (h < 25) return 'orange';
+            if (h < 45) return 'gold';
+            if (h < 70) return 'yellow';
+            if (h < 95) return 'lime';
+            if (h < 150) return 'green';
+            if (h < 195) return 'teal';
+            if (h < 240) return 'cyan';
+            if (h < 280) return 'blue';
+            if (h < 330) return 'purple';
             return 'pink';
         }
 
-        // harmony angle sets (relative to base)
-        function getHarmonyAngles(rule, baseAngle) {
-            const angles = [0]; // always include base
+        // ----- harmony angles
+        function getHarmonyAngles(rule) {
             switch(rule) {
                 case 'primary': return [0];
-                case 'secondary': return [0, 180]; 
-                case 'tertiary': return [0, 120, 240, 60, 180, 300]; // a mix
-                case 'monochromatic': return [0, 15, 345, 30, 330]; // tints via same hue but diff lightness, but we keep same hue, vary lightness later
+                case 'secondary': return [0, 180];
+                case 'tertiary': return [0, 120, 240, 60, 180, 300];
+                case 'monochromatic': return [0];
                 case 'analogous': return [0, 30, 330, 60, 300];
                 case 'complementary': return [0, 180];
                 case 'splitComplementary': return [0, 150, 210];
@@ -537,160 +524,177 @@
             }
         }
 
-        // Generate palette colors based on rule + rotation
+        // ----- generate palette (with variations for mono)
         function computePalette() {
             const rule = harmonySelect.value;
-            let base = baseHue;
-            const relativeAngles = getHarmonyAngles(rule, base);
-            // for monochromatic we actually want same hue but different saturation/value; we simulate with slightly varied sat/light
+            const base = baseHue;
+            const deltas = getHarmonyAngles(rule);
             const palette = [];
-            const usedAngles = new Set();
-
-            relativeAngles.forEach(delta => {
+            const used = new Set();
+            deltas.forEach(delta => {
                 let hue = (base + delta + rotationAngle) % 360;
                 if (rule === 'monochromatic') {
-                    // produce shades/tints: vary lightness and saturation
-                    for (let i = 0; i < 4; i++) {
-                        let lightness = 0.4 + i * 0.15; // 0.4, 0.55, 0.7, 0.85
-                        let sat = 0.7 + (i*0.1);
+                    for (let i=0; i<4; i++) {
+                        let lightness = 0.4 + i*0.15;
+                        let sat = 0.7 + i*0.08;
                         if (sat>0.9) sat=0.9;
                         const rgb = hslToRgb(hue, sat, lightness);
-                        const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
-                        palette.push({ hex, name: tinyColorName(hue) + ' tint' });
+                        palette.push({ hex: rgbToHex(rgb[0], rgb[1], rgb[2]), name: tinyColorName(hue)+' tint' });
                     }
                 } else {
-                    if (!usedAngles.has(hue)) {
-                        usedAngles.add(hue);
-                        const col = getColorAtAngle(hue, 0.9);
-                        palette.push(col);
+                    if (!used.has(hue)) {
+                        used.add(hue);
+                        palette.push(getColorAtAngle(hue, 0.9));
                     }
                 }
             });
-
-            // if monochromatic we already added 4; ensure at least one base card
-            if (rule !== 'monochromatic' && palette.length === 0) palette.push(getColorAtAngle(base));
-            return palette;
+            return palette.slice(0,8);
         }
 
-        // Render palette cards
-        function renderPalette() {
+        // ----- render palette & update preview + theory
+        function renderAll() {
             const colors = computePalette();
+            // palette cards
             paletteContainer.innerHTML = '';
-            colors.slice(0, 8).forEach(c => { // limit to 8 for clean layout
+            colors.forEach(c => {
                 const card = document.createElement('div');
                 card.className = 'color-card';
-                card.innerHTML = `
-                    <div class="color-swatch" style="background: ${c.hex};"></div>
-                    <div class="color-meta">
-                        <div class="color-hex">${c.hex.toUpperCase()}</div>
-                        <div class="color-name">${c.name || 'color'}</div>
-                    </div>
-                `;
+                card.innerHTML = `<div class="color-swatch" style="background:${c.hex};"></div>
+                                  <div class="color-hex">${c.hex.toUpperCase()}</div>
+                                  <div class="color-name">${c.name}</div>`;
                 paletteContainer.appendChild(card);
             });
-            // update rotation readout
-            rotationReadout.innerHTML = `<span class="readout-item"><span class="readout-dot" style="background:#b88add;"></span> rotation: ${rotationAngle}°</span>`;
+
+            // rotation display
+            const rotText = `rotation ${Math.round(rotationAngle)}°`;
+            rotationAngleDisplay.innerHTML = `<i class="fas fa-sync-alt"></i> ${rotText}`;
+            readoutRotation.innerHTML = `angle: ${Math.round(rotationAngle)}°`;
+
+            // update theory description
+            const rule = harmonySelect.value;
+            const theoryMap = {
+                primary: '<strong>Primary</strong> · only the base color. Focus on a single dominant hue.',
+                secondary: '<strong>Secondary</strong> · two opposite colors (base + 180°). High contrast.',
+                tertiary: '<strong>Tertiary</strong> · six hues: primary, secondary and intermediates.',
+                monochromatic: '<strong>Monochromatic</strong> · tints and shades of one hue. Calm, elegant.',
+                analogous: '<strong>Analogous</strong> · adjacent hues (30° steps). Harmonious and serene.',
+                complementary: '<strong>Complementary</strong> · base + opposite. Vibrant contrast.',
+                splitComplementary: '<strong>Split Complementary</strong> · base + two adjacent to complement.',
+                triad: '<strong>Triad</strong> · three evenly spaced (120°). Balanced richness.',
+                tetrad: '<strong>Tetrad (rectangle)</strong> · four hues (90° steps). Complex palettes.'
+            };
+            theoryDesc.innerHTML = theoryMap[rule] || 'Select a harmony rule.';
+
+            // preview samples (application)
+            const sampleHtml = colors.slice(0,4).map((c,i,arr) => {
+                const next = arr[(i+1)%arr.length];
+                return `<div class="sample-card">
+                    <div class="sample-bar" style="--c1:${c.hex}; --c2:${next.hex}; background: linear-gradient(90deg, ${c.hex} 0%, ${next.hex} 100%);"></div>
+                    <div class="sample-tags"><span class="sample-tag">ui card</span><span class="sample-tag">gradient</span></div>
+                </div>`;
+            }).join('');
+            previewGallery.innerHTML = sampleHtml || '<div class="sample-card">preview</div>';
         }
 
-        // Draw harmony lines (overlay)
-        function drawHarmonyLines() {
-            // first redraw wheel portion to avoid stacking? we draw on top of existing wheel (no clear)
-            // but we need to keep wheel intact, just draw lines.
-            // we can use a separate canvas or draw directly. We'll just draw over.
-            // better to redraw wheel fully then lines, but drawWheel already called; we can call inside.
-            // we redraw wheel each time lines change, so it's fine.
-            ctx.save();
-            ctx.strokeStyle = '#ffffffcc';
-            ctx.lineWidth = 2.5;
-            ctx.shadowColor = '#00000080';
-            ctx.shadowBlur = 8;
-            ctx.shadowOffsetX = 1;
-            ctx.shadowOffsetY = 1;
+        // ----- draw wheel
+        function drawWheel() {
+            ctx.clearRect(0, 0, width, height);
+            const imgData = ctx.createImageData(width, height);
+            const data = imgData.data;
+            for (let y=0; y<height; y++) {
+                for (let x=0; x<width; x++) {
+                    const dx = x - centerX, dy = y - centerY;
+                    const dist = Math.sqrt(dx*dx+dy*dy);
+                    if (dist <= radius) {
+                        let angle = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+                        let hue = angle;
+                        let sat = (dist/radius)*100;
+                        let rgb = hslToRgb(hue, sat/100, 0.6);
+                        const idx = (y*width+x)*4;
+                        data[idx]=rgb[0]; data[idx+1]=rgb[1]; data[idx+2]=rgb[2]; data[idx+3]=255;
+                    } else {
+                        const idx = (y*width+x)*4;
+                        data[idx]=22; data[idx+1]=18; data[idx+2]=30; data[idx+3]=255;
+                    }
+                }
+            }
+            ctx.putImageData(imgData, 0, 0);
+            drawHarmonyLines();
+        }
 
+        function drawHarmonyLines() {
+            ctx.save();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.shadowColor = '#000000b0';
+            ctx.shadowBlur = 10;
             const rule = harmonySelect.value;
             const base = baseHue;
-            const deltas = getHarmonyAngles(rule, base);
-            // draw lines for each angle
+            const deltas = getHarmonyAngles(rule);
             deltas.forEach(delta => {
-                const angleRad = ((base + delta + rotationAngle) % 360) * Math.PI / 180;
-                const x2 = centerX + radius * 0.88 * Math.cos(angleRad);
-                const y2 = centerY + radius * 0.88 * Math.sin(angleRad);
+                const angleRad = ((base + delta + rotationAngle) % 360) * Math.PI/180;
+                const x2 = centerX + radius*0.88 * Math.cos(angleRad);
+                const y2 = centerY + radius*0.88 * Math.sin(angleRad);
                 ctx.beginPath();
                 ctx.moveTo(centerX, centerY);
                 ctx.lineTo(x2, y2);
-                ctx.strokeStyle = '#f2ecff';
-                ctx.lineWidth = 2.2;
+                ctx.strokeStyle = '#faf4ff';
                 ctx.stroke();
-                // small dot at tip
                 ctx.beginPath();
-                ctx.arc(x2, y2, 7, 0, 2*Math.PI);
+                ctx.arc(x2, y2, 6, 0, 2*Math.PI);
                 ctx.fillStyle = '#ffffff';
-                ctx.shadowBlur = 12;
                 ctx.fill();
             });
-
-            // mark base angle with special dot
-            const baseRad = ((base + rotationAngle) % 360) * Math.PI / 180;
-            const bx = centerX + radius * 0.88 * Math.cos(baseRad);
-            const by = centerY + radius * 0.88 * Math.sin(baseRad);
+            // base marker
+            const baseRad = ((base + rotationAngle) % 360) * Math.PI/180;
+            const bx = centerX + radius*0.88 * Math.cos(baseRad);
+            const by = centerY + radius*0.88 * Math.sin(baseRad);
             ctx.beginPath();
-            ctx.arc(bx, by, 9, 0, 2*Math.PI);
-            ctx.fillStyle = '#FFD966';
-            ctx.shadowColor = '#ffb700';
+            ctx.arc(bx, by, 10, 0, 2*Math.PI);
+            ctx.fillStyle = '#FFE484';
+            ctx.shadowColor = '#f5b400';
             ctx.fill();
             ctx.restore();
         }
 
-        // sync base color from picker to hue
+        // ---- event handlers
         function updateBaseFromPicker() {
             const hex = baseColorPicker.value;
             baseColorHex.value = hex;
-            const r = parseInt(hex.slice(1,3), 16);
-            const g = parseInt(hex.slice(3,5), 16);
-            const b = parseInt(hex.slice(5,7), 16);
-            // approximate hue (simple)
-            let hue = Math.round(rgbToHue(r,g,b));
-            baseHue = hue;
-            drawWheel();
-            renderPalette();
-        }
-
-        // crude rgb to hue (0-360)
-        function rgbToHue(r,g,b) {
-            r/=255; g/=255; b/=255;
+            const r = parseInt(hex.slice(1,3),16);
+            const g = parseInt(hex.slice(3,5),16);
+            const b = parseInt(hex.slice(5,7),16);
             let max = Math.max(r,g,b), min = Math.min(r,g,b);
-            let h;
-            if (max === min) return 0;
-            let d = max - min;
-            switch(max) {
-                case r: h = (g - b)/d + (g < b ? 6 : 0); break;
-                case g: h = (b - r)/d + 2; break;
-                case b: h = (r - g)/d + 4; break;
+            let hue = 0;
+            if (max !== min) {
+                let d = max - min;
+                switch(max) {
+                    case r: hue = ((g-b)/d + (g<b?6:0))*60; break;
+                    case g: hue = ((b-r)/d + 2)*60; break;
+                    case b: hue = ((r-g)/d + 4)*60; break;
+                }
             }
-            return Math.round(h * 60);
+            baseHue = Math.round(hue) % 360;
+            drawWheel();
+            renderAll();
         }
 
-        // wheel click / drag handling
-        function handleWheelAngle(e) {
+        // wheel interaction
+        function handleWheelClick(e) {
             const rect = canvas.getBoundingClientRect();
-            const scaleX = canvas.width / rect.width;
-            const scaleY = canvas.height / rect.height;
-
-            const mouseX = (e.clientX - rect.left) * scaleX;
-            const mouseY = (e.clientY - rect.top) * scaleY;
-            const dx = mouseX - centerX;
-            const dy = mouseY - centerY;
-            const dist = Math.sqrt(dx*dx + dy*dy);
-            if (dist <= radius) {
+            const scale = canvas.width / rect.width;
+            const mouseX = (e.clientX - rect.left) * scale;
+            const mouseY = (e.clientY - rect.top) * scale;
+            const dx = mouseX - centerX, dy = mouseY - centerY;
+            if (Math.sqrt(dx*dx+dy*dy) <= radius) {
                 let angle = Math.atan2(dy, dx) * 180 / Math.PI;
-                angle = (angle + 360) % 360; // 0 right, clockwise
+                angle = (angle + 360) % 360;
                 baseHue = angle;
-                // update color picker approximation
                 const col = getColorAtAngle(baseHue, 0.9);
                 baseColorPicker.value = col.hex;
                 baseColorHex.value = col.hex;
                 drawWheel();
-                renderPalette();
+                renderAll();
             }
         }
 
@@ -698,65 +702,57 @@
             if (!isDragging) return;
             e.preventDefault();
             const rect = canvas.getBoundingClientRect();
-            const mouseX = (e.clientX - rect.left) * (canvas.width/rect.width);
-            const mouseY = (e.clientY - rect.top) * (canvas.height/rect.height);
-            const dx = mouseX - centerX;
-            const dy = mouseY - centerY;
-            let angle = Math.atan2(dy, dx) * 180 / Math.PI;
-            angle = (angle + 360) % 360;
-            // compute delta from lastMouseAngle
+            const scale = canvas.width / rect.width;
+            const mouseX = (e.clientX - rect.left) * scale;
+            const mouseY = (e.clientY - rect.top) * scale;
+            const dx = mouseX - centerX, dy = mouseY - centerY;
+            let angle = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
             let delta = angle - lastMouseAngle;
             if (delta > 180) delta -= 360;
             if (delta < -180) delta += 360;
             rotationAngle = (rotationAngle + delta + 360) % 360;
             lastMouseAngle = angle;
             drawWheel();
-            renderPalette();
+            renderAll();
         }
 
-        // attach events
+        // --- event binding
         canvas.addEventListener('mousedown', (e) => {
             const rect = canvas.getBoundingClientRect();
-            const mouseX = (e.clientX - rect.left) * (canvas.width/rect.width);
-            const mouseY = (e.clientY - rect.top) * (canvas.height/rect.height);
-            const dx = mouseX - centerX;
-            const dy = mouseY - centerY;
+            const scale = canvas.width / rect.width;
+            const mouseX = (e.clientX - rect.left) * scale;
+            const mouseY = (e.clientY - rect.top) * scale;
+            const dx = mouseX - centerX, dy = mouseY - centerY;
             if (Math.sqrt(dx*dx+dy*dy) <= radius) {
-                if (e.shiftKey) {  // shift+drag to rotate
+                if (e.shiftKey) {
                     isDragging = true;
                     lastMouseAngle = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
                     e.preventDefault();
                 } else {
-                    handleWheelAngle(e); // normal click sets base
+                    handleWheelClick(e);
                 }
             }
         });
-
         window.addEventListener('mousemove', onMouseMove);
-        window.addEventListener('mouseup', () => { isDragging = false; });
+        window.addEventListener('mouseup', () => isDragging = false);
 
-        harmonySelect.addEventListener('change', () => { drawWheel(); renderPalette(); });
+        harmonySelect.addEventListener('change', () => { drawWheel(); renderAll(); });
         baseColorPicker.addEventListener('input', updateBaseFromPicker);
 
-        // export functions (simulate files)
+        // export functions (same as before)
         function exportPalette(format) {
             const colors = computePalette();
-            let content = '';
             const hexes = colors.map(c => c.hex.toUpperCase());
-            if (format === 'txt') {
-                content = hexes.join('\n');
-            } else if (format === 'pal') {
+            let content = '';
+            if (format === 'txt') content = hexes.join('\n');
+            if (format === 'pal') {
                 content = 'JASC-PAL\n0100\n' + colors.length + '\n' + hexes.map(h => {
-                    const r = parseInt(h.slice(1,3),16);
-                    const g = parseInt(h.slice(3,5),16);
-                    const b = parseInt(h.slice(5,7),16);
+                    const r=parseInt(h.slice(1,3),16); const g=parseInt(h.slice(3,5),16); const b=parseInt(h.slice(5,7),16);
                     return `${r} ${g} ${b}`;
                 }).join('\n');
-            } else if (format === 'ase') {
-                // dummy ase-like (text based)
-                content = 'ASE generated palette\n' + hexes.map(h => h + ' ' + (tinyColorName(0))).join('\n');
             }
-            const blob = new Blob([content], {type: 'text/plain'});
+            if (format === 'ase') content = 'ASE dummy\n' + hexes.join('\n');
+            const blob = new Blob([content], {type:'text/plain'});
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -764,15 +760,17 @@
             a.click();
             URL.revokeObjectURL(url);
         }
+        document.getElementById('exportTxt').addEventListener('click', ()=>exportPalette('txt'));
+        document.getElementById('exportPal').addEventListener('click', ()=>exportPalette('pal'));
+        document.getElementById('exportAse').addEventListener('click', ()=>exportPalette('ase'));
 
-        document.getElementById('exportTxt').addEventListener('click', () => exportPalette('txt'));
-        document.getElementById('exportPal').addEventListener('click', () => exportPalette('pal'));
-        document.getElementById('exportAse').addEventListener('click', () => exportPalette('ase'));
+        // resize observer to keep canvas crisp (UI already flex)
+        window.addEventListener('resize', () => { drawWheel(); renderAll(); });
 
-        // initial render
+        // initial
         updateBaseFromPicker();
         drawWheel();
-        renderPalette();
+        renderAll();
     })();
 </script>
 </body>
